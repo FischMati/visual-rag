@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Visual RAG — Semantic Document Explorer</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <div id="app">
+    <!-- 3D Canvas Area -->
+    <div id="canvas-container" role="img" aria-label="3D semantic graph visualization">
+
+      <!-- Upload Screen -->
+      <div id="upload-screen" aria-label="File upload area">
+        <div class="upload-card">
+          <h1>Visual RAG</h1>
+          <p class="subtitle">Upload a document to explore its semantic structure in 3D</p>
+          <div id="drop-zone" class="drop-zone" role="button" aria-label="Drop a file here or click to browse" tabindex="0">
+            <div class="drop-zone-icon">📄</div>
+            <p class="drop-zone-text">Drag &amp; drop your file here</p>
+            <p class="drop-zone-hint">or click to browse — PDF, TXT supported</p>
+            <input type="file" id="file-input" accept=".pdf,.txt" aria-label="Choose a PDF or TXT file to upload">
+          </div>
+        </div>
+      </div>
+
+      <!-- Loading Overlay -->
+      <div id="loading-overlay" role="alert" aria-live="polite" aria-label="Processing document">
+        <div class="spinner"></div>
+        <p class="loading-text">Analyzing document…</p>
+      </div>
+
+      <!-- Tooltip -->
+      <div id="tooltip" role="tooltip" aria-hidden="true"></div>
+
+      <!-- New Upload Button -->
+      <button id="new-upload-btn" aria-label="Upload a new document">
+        <span>📄</span> New Upload
+      </button>
+
+      <!-- Sidebar Toggle (mobile) -->
+      <button id="sidebar-toggle" aria-label="Toggle sidebar">☰</button>
+    </div>
+
+    <!-- Sidebar -->
+    <aside id="sidebar" class="hidden" role="complementary" aria-label="Document details sidebar">
+      <div class="sidebar-header">
+        <h2>Document Info</h2>
+      </div>
+      <div class="sidebar-content">
+
+        <!-- Chunk Controls -->
+        <div class="sidebar-section" aria-label="Chunk size controls">
+          <h3>Chunk Settings</h3>
+          <div class="chunk-controls">
+            <div class="control-group">
+              <label for="chunk-size-slider">Chunk Size: <span id="chunk-size-value">200</span> words</label>
+              <input type="range" id="chunk-size-slider" min="50" max="500" step="25" value="200" aria-label="Chunk size in words">
+            </div>
+            <div class="control-group">
+              <label for="overlap-slider">Overlap: <span id="overlap-value">50</span> words</label>
+              <input type="range" id="overlap-slider" min="0" max="150" step="10" value="50" aria-label="Overlap in words">
+            </div>
+            <button id="reprocess-btn" aria-label="Reprocess document with new chunk settings">Reprocess</button>
+          </div>
+        </div>
+
+        <!-- Metadata -->
+        <div class="sidebar-section" aria-label="Document metadata">
+          <h3>Metadata</h3>
+          <div class="meta-grid">
+            <div class="meta-item full-width">
+              <div class="meta-label">Filename</div>
+              <div class="meta-value" id="meta-filename">—</div>
+            </div>
+            <div class="meta-item">
+              <div class="meta-label">Chunks</div>
+              <div class="meta-value" id="meta-chunks">—</div>
+            </div>
+            <div class="meta-item">
+              <div class="meta-label">Method</div>
+              <div class="meta-value" id="meta-method">—</div>
+            </div>
+            <div class="meta-item full-width">
+              <div class="meta-label">Model</div>
+              <div class="meta-value" id="meta-model">—</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Legend -->
+        <div class="sidebar-section" aria-label="Cluster color legend">
+          <h3>Clusters</h3>
+          <ul id="legend-list" class="legend-list" role="list" aria-label="Cluster labels and colors">
+          </ul>
+        </div>
+
+        <!-- Chunk Detail -->
+        <div class="sidebar-section" aria-label="Selected chunk details">
+          <h3>Selected Chunk</h3>
+          <div id="chunk-detail">
+            <div class="chunk-id" id="chunk-id"></div>
+            <div class="chunk-cluster" id="chunk-cluster"></div>
+            <div class="chunk-text" id="chunk-text" aria-live="polite"></div>
+          </div>
+        </div>
+
+      </div>
+    </aside>
+  </div>
+
+  <!-- Error Toast -->
+  <div id="error-toast" role="alert" aria-live="assertive"></div>
+
+  <!-- Scripts -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/renderers/CSS2DRenderer.js"></script>
+  <script src="/static/graph.js?v=3"></script>
+  <script src="/static/app.js?v=3"></script>
+</body>
+</html>
